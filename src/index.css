@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Base colors - Warm Cream */
+    --background: 30 25% 96%; /* #F7F3EF */
+    --foreground: 25 20% 20%; /* Dark Brown */
+
+    /* Card & Popover */
+    --card: 0 0% 100%;
+    --card-foreground: 25 20% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 20% 20%;
+
+    /* Primary - Warm Brown #8B6F47 */
+    --primary: 33 32% 41%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Warm Tan #A0785A */
+    --secondary: 25 28% 49%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted */
+    --muted: 30 15% 92%;
+    --muted-foreground: 25 10% 50%;
+
+    /* Accent - Soft Gold #C4A265 */
+    --accent: 38 40% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Borders & Inputs */
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 33 32% 41%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+  
+  .gsap-fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+}
